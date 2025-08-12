@@ -1,0 +1,5 @@
+{
+  "pages": ["pages/color/color"],
+  "window": { "navigationStyle": "custom" },
+  "lazyCodeLoading": "requiredComponents"
+}

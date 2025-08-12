@@ -1,0 +1,80 @@
+page, .screen {
+  width: 100vw;
+  height: 100vh;
+}
+
+.screen {
+  position: relative;
+}
+
+/* 中心点击区域：占中间 50% × 50% */
+.center-tap-area {
+  position: absolute;
+  left: 25%;
+  top: 25%;
+  width: 50%;
+  height: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* 中心提示气泡 */
+.hint {
+  padding: 14rpx 24rpx;
+  border-radius: 999px;
+  font-size: 28rpx;
+  color: #fff;
+  background: rgba(0, 0, 0, 0.35);
+  text-align: center;
+}
+
+/* bottom bar: lifted above the home indicator, with a filler below */
+.btn-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+
+  /* lift the bar a bit ABOVE the safe area so it’s easy to tap */
+  bottom: calc(env(safe-area-inset-bottom) + 12px);
+  /* fallback for older iOS */
+  bottom: calc(constant(safe-area-inset-bottom) + 12px);
+
+  display: flex;
+  gap: 10rpx;
+  padding: 16rpx 20rpx;
+  justify-content: space-between;
+
+  /* pick one style; A is safest */
+  background: rgba(0,0,0,0.15);              /* A) simple background */
+  /* backdrop-filter: blur(8px);             B) fancy blur (comment A if you use this)
+     background: rgba(0,0,0,0.10); */
+}
+
+/* fill the strip BELOW the bar (the actual safe area) with the same bg */
+.btn-bar::after {
+  content: "";
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: env(safe-area-inset-bottom);
+  /* fallback */
+  height: constant(safe-area-inset-bottom);
+  background: rgba(0,0,0,0.15);  /* keep in sync with .btn-bar background */
+  pointer-events: none;
+}
+
+/* 按钮：使用自定义变量 --c 作为按钮背景色 */
+.color-btn {
+  flex: 1;
+  margin: 0;
+  padding: 18rpx 0;
+  border: none;
+  border-radius: 16rpx;
+  font-weight: 600;
+  color: #111;
+  background: var(--c);
+}
+
+.color-btn:active { opacity: .85; }

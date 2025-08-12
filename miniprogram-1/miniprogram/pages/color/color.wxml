@@ -1,0 +1,21 @@
+<!-- 全屏容器，背景色由数据 bgColor 决定 -->
+<view class="screen" style="background-color: {{bgColor}}">
+
+<!-- 中心点击区域：点击后隐藏/显示按钮 -->
+<view class="center-tap-area" bindtap="toggleButtons">
+  <!-- 只有按钮可见时才显示提示 -->
+  <view wx:if="{{showButtons}}" class="hint">
+    点击屏幕中间隐藏所有按钮
+  </view>
+</view>
+
+<!-- 底部按钮栏：showButtons 为 false 时不渲染 -->
+<view class="btn-bar" wx:if="{{showButtons}}">
+  <!-- 用 catchtap 阻止冒泡，避免触发上面的中心点击 -->
+  <button class="color-btn" style="--c:#8A2BE1" data-color="#8A2BE1" catchtap="setColor">氛围</button>
+  <button class="color-btn" style="--c:#A4F1F7" data-color="#A4F1F7" catchtap="setColor">冷白</button>
+  <button class="color-btn" style="--c:#FFB6C1" data-color="#FFB6C1" catchtap="setColor">粉嫩</button>
+  <button class="color-btn" style="--c:#FFFFFF" data-color="#FFFFFF" catchtap="setColor">白光</button>
+  <button class="color-btn" style="--c:#FDEE55" data-color="#FDEE55" catchtap="setColor">提亮</button>
+</view>
+</view>
